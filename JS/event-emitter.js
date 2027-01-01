@@ -10,12 +10,30 @@ class EventEmitter {
             this.listeners[event] = listener;
         }
     }
-    off(event, listener) { }
-    emit(event, ...args) { }
+    off(event, listener) {
+        const hasEvent = this.listeners[event];
+        if (hasEvent) {
+            console.log(event + "event is removed")
+            delete this.listeners[event];
+        }
+    }
+    emit(event, ...args) {
+        const listener = this.listeners[event];
+        if (listener) {
+            listener(...args)
+        } else {
+            throw Error("Event is on available");
+        }
+    }
 }
 
 
 const eventEmitter = new EventEmitter();
 
-eventEmitter.on("start", () => { console.log("start") })
-eventEmitter.on("starts", () => { console.log("start") })
+eventEmitter.on("start", (name) => { console.log("Exection of this event: " + name) })
+
+
+eventEmitter.emit('start', 1)
+eventEmitter.emit('start', 2)
+eventEmitter.off('start')
+// eventEmitter.emit('start')
